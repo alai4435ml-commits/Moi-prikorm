@@ -220,8 +220,10 @@ body{background:
 <button data-tab="home" class="active"><span>⌂</span>Главная</button>
 <button data-tab="catalog"><span>🥕</span>Прикорм</button>
 <button data-tab="diary"><span>✎</span>Дневник</button>
-<button data-tab="food"><span>▥</span>Статистика</button>
-<button data-tab="more" onclick="openMore()"><span>♡</span>Ещё</button>
+<button data-tab="food"><span>🍼</span>Питание</button>
+<button data-tab="calendar"><span>▦</span>Календарь</button>
+<button data-tab="allergens"><span>♡</span>Аллергены</button>
+<button data-tab="stool"><span>💩</span>Стул</button>
 </div></nav>
 <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
 <script>
@@ -348,7 +350,7 @@ function openProfile(){showModal('<div class="modalhead"><h3>Профиль ре
 function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="moj-prikorm-backup.json";a.click();URL.revokeObjectURL(a.href)}
 function importData(){let i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=()=>{let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!confirm("Импорт заменит текущие данные. Продолжить?"))return;Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,x);save();render();alert("Данные импортированы")}catch(e){alert("Не удалось прочитать файл")}};r.readAsText(i.files[0])};i.click()}
 function showModal(s){document.getElementById("modal").innerHTML=s;document.getElementById("modalback").classList.add("show")}function closeModal(){document.getElementById("modalback").classList.remove("show")}
-function switchTab(t){if(t==="more"){openMore();return;}tab=t;filter="Все";render();window.scrollTo(0,0)}
+function switchTab(t){tab=t;filter="Все";render();window.scrollTo(0,0)}
 function openMore(){showModal('<div class="modalhead"><h3>Ещё разделы</h3><button class="close" onclick="closeModal()">×</button></div><div class="more-links"><button class="tile" onclick="closeModal();switchTab(\'calendar\')"><span class="emoji">▦</span><strong>Календарь</strong><small>Все записи по дням</small></button><button class="tile" onclick="closeModal();switchTab(\'allergens\')"><span class="emoji">♡</span><strong>Аллергены</strong><small>Знакомство и отметки</small></button><button class="tile" onclick="closeModal();switchTab(\'stool\')"><span class="emoji">💩</span><strong>Стул</strong><small>Наблюдения и динамика</small></button><button class="tile" onclick="closeModal();switchTab(\'food\')"><span class="emoji">🍼</span><strong>Питание</strong><small>Кормления и еда</small></button></div>'+themePicker());}
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 function formatDate(s){if(!s)return"";return new Date(s+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"short",year:"numeric"})}
