@@ -1,4 +1,4 @@
-const CACHE_NAME = "moj-prikorm-v17";
+const CACHE_NAME = "moj-prikorm-v17-v4";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)));
