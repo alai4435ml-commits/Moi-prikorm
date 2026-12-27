@@ -208,6 +208,60 @@ body{background:
  .home-shell .hero-mascot{width:158px!important;height:158px!important;right:-2px!important;bottom:-5px!important}
 }
 
+
+
+/* FINAL VISUAL POLISH — richer full-page theme backgrounds + mascot alignment */
+body{
+  background-color:var(--bg)!important;
+  background-image:
+    radial-gradient(ellipse 78% 34% at 2% 7%,color-mix(in srgb,var(--green2) 88%,transparent),transparent 72%),
+    radial-gradient(ellipse 70% 38% at 100% 28%,color-mix(in srgb,var(--peach) 76%,transparent),transparent 72%),
+    radial-gradient(ellipse 85% 42% at 8% 78%,color-mix(in srgb,var(--green2) 58%,transparent),transparent 74%),
+    radial-gradient(ellipse 65% 30% at 94% 92%,color-mix(in srgb,var(--peach) 62%,transparent),transparent 72%),
+    linear-gradient(160deg,color-mix(in srgb,var(--bg) 86%,white),var(--bg) 58%,color-mix(in srgb,var(--bg) 90%,var(--peach)))!important;
+  background-attachment:fixed!important;
+}
+:root[data-theme="pink"] body{
+  background-image:
+    radial-gradient(ellipse 78% 34% at 0% 8%,#f8d7e5 0%,transparent 72%),
+    radial-gradient(ellipse 70% 38% at 100% 26%,#f5dce8 0%,transparent 72%),
+    radial-gradient(ellipse 85% 42% at 8% 78%,#fbe4ed 0%,transparent 74%),
+    radial-gradient(ellipse 65% 30% at 94% 92%,#f6dfe8 0%,transparent 72%),
+    linear-gradient(160deg,#fff5f8,#ffedf3 58%,#fae9ef)!important;
+}
+:root[data-theme="lavender"] body{
+  background-image:
+    radial-gradient(ellipse 78% 34% at 0% 8%,#e2d9fb 0%,transparent 72%),
+    radial-gradient(ellipse 70% 38% at 100% 26%,#e9e0fc 0%,transparent 72%),
+    radial-gradient(ellipse 85% 42% at 8% 78%,#eee8fc 0%,transparent 74%),
+    radial-gradient(ellipse 65% 30% at 94% 92%,#e3ddf9 0%,transparent 72%),
+    linear-gradient(160deg,#f7f4ff,#eeeafd 58%,#f1eafd)!important;
+}
+:root[data-theme="botanical"] body{
+  background-image:
+    radial-gradient(ellipse 78% 34% at 0% 8%,#e4ecd9 0%,transparent 72%),
+    radial-gradient(ellipse 70% 38% at 100% 26%,#f1e5d8 0%,transparent 72%),
+    radial-gradient(ellipse 85% 42% at 8% 78%,#eaf0e2 0%,transparent 74%),
+    radial-gradient(ellipse 65% 30% at 94% 92%,#f0e6d9 0%,transparent 72%),
+    linear-gradient(160deg,#fbfaf5,#f2f2e9 58%,#f6eee5)!important;
+}
+:root[data-theme="vanilla"] body{
+  background-image:
+    radial-gradient(ellipse 78% 34% at 0% 8%,#f3dfc8 0%,transparent 72%),
+    radial-gradient(ellipse 70% 38% at 100% 26%,#f8e8d5 0%,transparent 72%),
+    radial-gradient(ellipse 85% 42% at 8% 78%,#f8eadb 0%,transparent 74%),
+    radial-gradient(ellipse 65% 30% at 94% 92%,#f1dfca 0%,transparent 72%),
+    linear-gradient(160deg,#fff9f0,#f8efe3 58%,#fff4e7)!important;
+}
+.home-shell .hero-mascot{
+  right:12px!important;bottom:2px!important;
+  width:166px!important;height:166px!important;
+  background-size:200% 200%!important;
+}
+@media(max-width:390px){
+  .home-shell .hero-mascot{right:10px!important;bottom:3px!important;width:158px!important;height:158px!important}
+}
+
 </style>
 </head>
 <body>
