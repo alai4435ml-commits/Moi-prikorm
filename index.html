@@ -126,6 +126,9 @@ body{background:
  .home-shell .four-stats .baby-stat{min-height:112px;padding:10px 4px}
 }
 
+
+/* Keep theme-specific sparkle overlays visible above the layered hero background */
+.home-shell .baby-hero:after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important}
 </style>
 </head>
 <body>
