@@ -262,6 +262,137 @@ body{
   .home-shell .hero-mascot{right:10px!important;bottom:3px!important;width:158px!important;height:158px!important}
 }
 
+
+
+/* REFERENCE-LED THEME ART DIRECTION — pink storybook / lavender night / botanical garden / peach nursery */
+html{background:transparent}
+body{
+  min-height:100vh!important;
+  background:var(--bg)!important;
+  background-attachment:fixed!important;
+}
+.app{position:relative;z-index:1}
+.top{position:relative;z-index:2;padding:24px 20px 17px}
+.brand{font-size:31px;letter-spacing:-.9px}
+.sub{font-size:12px}
+.avatar{width:48px;height:48px;box-shadow:0 4px 14px rgba(70,40,70,.10),inset 0 1px 0 #fff}
+
+/* A delicate framed storybook edge, matching the supplied references */
+body:before{
+  content:"";position:fixed;inset:7px;z-index:0;pointer-events:none;
+  border:1px solid rgba(255,255,255,.46);border-radius:28px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+}
+:root[data-theme="pink"] body{
+  --bg:#f8e3eb;
+  background:
+    radial-gradient(ellipse at 50% 0%,#fff4f8 0%,transparent 56%),
+    radial-gradient(ellipse at 0% 48%,#f4cfdf 0%,transparent 45%),
+    radial-gradient(ellipse at 100% 84%,#f6d7e4 0%,transparent 48%),
+    linear-gradient(180deg,#f9e7ee,#f6dce7)!important;
+}
+:root[data-theme="lavender"]{
+  --bg:#6655b1;--paper:#f8f3ff;--ink:#382b61;--muted:#7e729e;
+  --green:#8066c9;--green2:#e8ddff;--peach:#efe4ff;--yellow:#fff0c9;
+  --line:#dfd3f4;--red:#a45d83;--shadow:0 10px 28px #2b1e622b;
+}
+:root[data-theme="lavender"] body{
+  background:
+    radial-gradient(ellipse at 50% -8%,#8979d0 0%,transparent 48%),
+    radial-gradient(ellipse at 0% 48%,#58469f 0%,transparent 50%),
+    radial-gradient(ellipse at 100% 88%,#7866bf 0%,transparent 46%),
+    linear-gradient(180deg,#6655b1 0%,#55449b 100%)!important;
+}
+:root[data-theme="botanical"] body{
+  --bg:#eef0df;
+  background:
+    radial-gradient(ellipse at 50% 0%,#fbf9e9 0%,transparent 55%),
+    radial-gradient(ellipse at 0% 55%,#dce8cb 0%,transparent 47%),
+    radial-gradient(ellipse at 100% 88%,#e4ebd3 0%,transparent 48%),
+    linear-gradient(180deg,#f4f2e4,#e8edd9)!important;
+}
+:root[data-theme="vanilla"] body{
+  background:
+    radial-gradient(ellipse at 50% 0%,#fff7eb 0%,transparent 55%),
+    radial-gradient(ellipse at 0% 55%,#f2ddc5 0%,transparent 47%),
+    radial-gradient(ellipse at 100% 88%,#f6e3cf 0%,transparent 48%),
+    linear-gradient(180deg,#fbf0e2,#f3e0ce)!important;
+}
+
+/* Tiny theme-specific ornaments live in the page margins, not on top of controls */
+:root[data-theme="pink"] body:after,
+:root[data-theme="lavender"] body:after,
+:root[data-theme="botanical"] body:after,
+:root[data-theme="vanilla"] body:after{
+  position:fixed;z-index:0;pointer-events:none;white-space:pre;line-height:2.2;
+  font-size:19px;letter-spacing:7px;opacity:.27;top:18%;left:3px;width:22px;
+}
+:root[data-theme="pink"] body:after{content:"♡\A ✧\A ♡\A ✿\A ♡";color:#d66d91}
+:root[data-theme="lavender"] body:after{content:"✦\A ⋆\A ☾\A ✧\A ⋆";color:#fff0b9}
+:root[data-theme="botanical"] body:after{content:"❧\A ✿\A ❧\A ❀\A ❧";color:#72945c}
+:root[data-theme="vanilla"] body:after{content:"✧\A 🌈\A ✦\A ✧\A ☆";color:#c58b54}
+
+:root[data-theme="lavender"] .top .brand,
+:root[data-theme="lavender"] .top .sub{color:#fff}
+:root[data-theme="lavender"] .top .brand span{color:#f7d98b}
+:root[data-theme="lavender"] .top .avatar{background:#f2eaff;color:#55449b}
+:root[data-theme="lavender"] .home-shell .sectionhead h2,
+:root[data-theme="lavender"] .home-shell .sectionhead .muted{color:#fff}
+:root[data-theme="lavender"] .home-shell .baby-hero{
+  background:linear-gradient(145deg,#eee7ff 0%,#dcd0fa 56%,#e9e0ff 100%)!important;
+  border-color:#fff!important;
+  box-shadow:0 14px 32px #30216a55,inset 0 1px 0 #fff!important;
+}
+:root[data-theme="lavender"] .home-shell .weather-strip,
+:root[data-theme="lavender"] .home-shell .baby-stat{
+  background:linear-gradient(145deg,#fffaff,#eee7fb)!important;
+}
+:root[data-theme="lavender"] .nav{
+  background:rgba(246,240,255,.96)!important;border-top:1px solid #fff;
+}
+:root[data-theme="lavender"] .nav button.active{background:linear-gradient(145deg,#e9dfff,#d7c9f6)!important;color:#55449b!important}
+
+/* Storybook hero panels and real UI cards */
+.home-shell .baby-hero{
+  min-height:218px!important;border-radius:30px!important;
+  padding:23px 20px 18px!important;overflow:hidden;
+  border:1px solid rgba(255,255,255,.94)!important;
+  box-shadow:0 13px 30px rgba(75,52,72,.12),inset 0 1px 0 #fff!important;
+}
+.home-shell .baby-hero h1{max-width:62%!important}
+.home-shell .hero-mascot{
+  width:190px!important;height:190px!important;
+  right:2px!important;bottom:-7px!important;
+  background-size:200% 200%!important;
+  filter:drop-shadow(0 10px 8px rgba(60,43,37,.20))!important;
+}
+.home-shell .weather-strip{
+  border-radius:24px!important;padding:15px 16px 10px!important;
+  box-shadow:0 9px 22px rgba(76,58,70,.10),inset 0 1px 0 #fff!important;
+}
+.home-shell .four-stats .baby-stat{
+  border-radius:20px!important;min-height:116px!important;
+  box-shadow:0 8px 18px rgba(76,58,70,.09),inset 0 1px 0 #fff!important;
+}
+.home-shell .quick-section .tile{
+  border-radius:21px!important;box-shadow:0 8px 18px rgba(76,58,70,.08),inset 0 1px 0 #fff!important;
+}
+.theme-pink .baby-hero{background:linear-gradient(145deg,#ffeaf2,#f7d5e4 62%,#fff0f5)!important}
+.theme-lavender .baby-hero{background:linear-gradient(145deg,#eee7ff,#dcd0fa 62%,#f5efff)!important}
+.theme-botanical .baby-hero{background:linear-gradient(145deg,#f7f8e9,#e0ebd4 62%,#f4f1df)!important}
+.theme-vanilla .baby-hero{background:linear-gradient(145deg,#fff5e8,#f2ddc5 62%,#fff1df)!important}
+.theme-pink .weather-strip{background:linear-gradient(145deg,#fffafd,#f9e6ee)!important}
+.theme-botanical .weather-strip{background:linear-gradient(145deg,#fffff7,#edf2e4)!important}
+.theme-vanilla .weather-strip{background:linear-gradient(145deg,#fffdf8,#f8eadb)!important}
+.theme-pink .baby-stat,.theme-pink .tile{background:linear-gradient(145deg,#fffafd,#fff0f5)!important}
+.theme-botanical .baby-stat,.theme-botanical .tile{background:linear-gradient(145deg,#fffffb,#f2f4e8)!important}
+.theme-vanilla .baby-stat,.theme-vanilla .tile{background:linear-gradient(145deg,#fffefa,#fbf0e3)!important}
+@media(max-width:390px){
+ .home-shell .baby-hero{min-height:205px!important;padding:20px 16px 16px!important}
+ .home-shell .baby-hero h1{max-width:64%!important;font-size:25px!important}
+ .home-shell .hero-mascot{width:166px!important;height:166px!important;right:0!important;bottom:-5px!important}
+}
+
 </style>
 </head>
 <body>
