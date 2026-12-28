@@ -500,6 +500,26 @@ function milkRow(x){let p=[];if(+x.formulaMl)p.push('Смесь '+x.formulaMl+' 
 function openMilkEntry(date=todayKey()){let time=new Date().toTimeString().slice(0,5);showModal('<div class="modalhead"><h3>Записать кормление</h3><button class="close" onclick="closeModal()">×</button></div><form id="milkForm" class="formgrid"><label class="wide">Тип кормления<select class="field" name="type" id="milkType" onchange="toggleMilkFields()"><option>Смесь</option><option>Грудное молоко</option><option>Смешанное</option></select></label><label id="formulaField">Смесь, мл<input class="field" name="formulaMl" type="number" min="0" step="5" placeholder="Например, 120"></label><label id="breastField" style="display:none">Грудное молоко, мл<input class="field" name="breastMl" type="number" min="0" step="5" placeholder="Измеренный объём"></label><label>Дата<input class="field" name="date" type="date" value="'+date+'" required></label><label>Время<input class="field" name="time" type="time" value="'+time+'"></label><label class="wide">Заметки<textarea class="field" name="notes" placeholder="Аппетит, настроение…"></textarea></label><div class="wide"><button class="btn" style="width:100%">Сохранить кормление</button></div></form><div class="notice">Если малыш сосёт грудь напрямую, не нужно угадывать объём. Можно записывать только сцеженное или измеренное молоко.</div>');toggleMilkFields();document.getElementById("milkForm").onsubmit=e=>{e.preventDefault();let d=new FormData(e.target),type=d.get("type"),fm=Number(d.get("formulaMl"))||0,bm=Number(d.get("breastMl"))||0;if((type==="Смесь"&&!fm)||(type==="Грудное молоко"&&!bm)||(type==="Смешанное"&&!fm&&!bm)){alert("Укажи измеренный объём хотя бы одного вида молока.");return;}state.milkLogs=state.milkLogs||[];state.milkLogs.push({id:Date.now().toString(),type,date:d.get("date"),time:d.get("time"),formulaMl:type==="Грудное молоко"?0:fm,breastMl:type==="Смесь"?0:bm,notes:d.get("notes")});save();closeModal();render();};}
 function toggleMilkFields(){let t=document.getElementById("milkType")?.value;if(!t)return;document.getElementById("formulaField").style.display=t==="Грудное молоко"?"none":"block";document.getElementById("breastField").style.display=t==="Смесь"?"none":"block";}
 function deleteMilk(id){if(confirm("Удалить запись о кормлении?")){state.milkLogs=(state.milkLogs||[]).filter(x=>x.id!==id);save();render();}}
+
+function foodRow(x){
+ const title=esc(x.food||x.name||"Еда");
+ const category=esc(x.category||"Прикорм");
+ const amount=x.amount?'<small>'+esc(x.amount)+' '+esc(x.unit||"")+'</small>':"";
+ return '<div class="productrow"><div class="productemoji">🍽️</div><div class="meta"><b>'+title+'</b><small>'+category+' · '+formatDate(x.date)+' · '+esc(x.time||"Время не указано")+'</small>'+amount+(x.notes?'<small>'+esc(x.notes)+'</small>':'')+'</div><button class="textbtn" onclick="deleteFood(\''+x.id+'\')">Удалить</button></div>';
+}
+function openFoodEntry(date=todayKey()){
+ const now=new Date().toTimeString().slice(0,5);
+ showModal('<div class="modalhead"><h3>Записать еду</h3><button class="close" onclick="closeModal()">×</button></div><form id="foodForm" class="formgrid"><label class="wide">Что ел малыш?<input class="field" name="food" type="text" placeholder="Например, кабачок, каша, вода" required maxlength="80"></label><label>Категория<select class="field" name="category"><option>Прикорм</option><option>Вода</option><option>Другая еда</option></select></label><label>Количество<input class="field" name="amount" type="number" min="0" step="1" placeholder="Например, 30"></label><label>Единицы<select class="field" name="unit"><option>г</option><option>мл</option><option>мл/г</option><option>шт.</option><option>ложек</option></select></label><label>Дата<input class="field" name="date" type="date" value="'+date+'" required></label><label>Время<input class="field" name="time" type="time" value="'+now+'"></label><label class="wide">Заметки<textarea class="field" name="notes" placeholder="Аппетит, реакция, сколько съел…"></textarea></label><div class="wide"><button class="btn" type="submit" style="width:100%">Сохранить запись</button></div></form>');
+ const form=document.getElementById("foodForm");
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const d=new FormData(form),food=String(d.get("food")||"").trim();
+  if(!food){alert("Напиши, что ел малыш.");return;}
+  state.foodLogs=state.foodLogs||[];
+  state.foodLogs.push({id:Date.now().toString(),food,category:d.get("category"),amount:d.get("amount"),unit:d.get("unit"),date:d.get("date"),time:d.get("time"),notes:d.get("notes")});
+  save();closeModal();render();
+ };
+}
 function deleteFood(id){if(confirm("Удалить эту запись о еде?")){state.foodLogs=(state.foodLogs||[]).filter(x=>x.id!==id);save();render()}}
 function stoolDiary(){
  const xs=(state.stoolLogs||[]).slice().sort((a,b)=>(b.date+" "+(b.time||"")).localeCompare(a.date+" "+(a.time||"")));
